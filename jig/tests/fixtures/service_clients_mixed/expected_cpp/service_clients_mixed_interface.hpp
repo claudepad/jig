@@ -86,8 +86,8 @@ class ServiceClientsMixedBase : public jig::BaseNode<"service_clients_mixed", Se
         // init services
         sn->services.reset = jig::create_service<std_srvs::srv::Trigger>(sn, "/reset");
         // init service clients
-        sn->service_clients.add_two_ints = sn->node.template create_client<example_interfaces::srv::AddTwoInts>("/add_two_ints", rclcpp::ServicesQoS(), this->client_callback_group());
-        sn->service_clients.compute = sn->node.template create_client<example_interfaces::srv::AddTwoInts>("compute", rclcpp::ServicesQoS(), this->client_callback_group());
+        sn->service_clients.add_two_ints = sn->node.template create_client<example_interfaces::srv::AddTwoInts>("/add_two_ints", rclcpp::ServicesQoS().get_rmw_qos_profile(), this->client_callback_group());
+        sn->service_clients.compute = sn->node.template create_client<example_interfaces::srv::AddTwoInts>("compute", rclcpp::ServicesQoS().get_rmw_qos_profile(), this->client_callback_group());
         return sn;
     }
 
