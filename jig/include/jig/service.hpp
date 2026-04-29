@@ -6,6 +6,7 @@
 
 #include <lifecycle_msgs/msg/state.hpp>
 #include <rclcpp/rclcpp.hpp>
+#include <rclcpp/version.h>
 
 #include "session.hpp"
 
@@ -42,7 +43,11 @@ template <typename ServiceT, typename SessionType> class Service {
                 }
                 request_handler_(sn, request, response);
             },
+#if RCLCPP_VERSION_MAJOR >= 17
             qos
+#else
+            qos.get_rmw_qos_profile()
+#endif
         );
     }
 

@@ -5,6 +5,7 @@
 
 #include <lifecycle_msgs/msg/state.hpp>
 #include <rclcpp/rclcpp.hpp>
+#include <rclcpp/version.h>
 
 #include "session.hpp"
 
@@ -40,9 +41,14 @@ auto create_timer(
                 callback(sn);
             }
         },
-        group,
-        /* autostart = */ false
+        group
+#if RCLCPP_VERSION_MAJOR >= 17
+        , /* autostart = */ false
+#endif
     );
+#if RCLCPP_VERSION_MAJOR < 17
+    timer->cancel();
+#endif
 
     sn->timers.push_back(timer);
     return timer;
@@ -78,9 +84,14 @@ auto create_wall_timer(
         },
         group,
         sn->node.get_node_base_interface().get(),
-        sn->node.get_node_timers_interface().get(),
-        /* autostart = */ false
+        sn->node.get_node_timers_interface().get()
+#if RCLCPP_VERSION_MAJOR >= 17
+        , /* autostart = */ false
+#endif
     );
+#if RCLCPP_VERSION_MAJOR < 17
+    timer->cancel();
+#endif
 
     sn->timers.push_back(timer);
     return timer;
